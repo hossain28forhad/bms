@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\EmployeeController;
+
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])
@@ -27,6 +29,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware(['role:Admin'])->prefix('admin')->name('admin.')->group(function () {
 
+        // User Management
         Route::get('/users', [UserController::class, 'index'])
             ->middleware('permission:users.view')
             ->name('users.index');
@@ -54,6 +57,36 @@ Route::middleware('auth')->group(function () {
         Route::get('/users/data', [UserController::class, 'data'])
             ->middleware('permission:users.view')
             ->name('users.data');
+
+
+        // Employee Management
+        Route::get('/employees', [EmployeeController::class, 'index'])
+            ->middleware('permission:employees.view')
+            ->name('employees.index');
+
+        Route::get('/employees/data', [EmployeeController::class, 'data'])
+            ->middleware('permission:employees.view')
+            ->name('employees.data');
+
+        Route::get('/employees/create', [EmployeeController::class, 'create'])
+            ->middleware('permission:employees.create')
+            ->name('employees.create');
+
+        Route::post('/employees', [EmployeeController::class, 'store'])
+            ->middleware('permission:employees.create')
+            ->name('employees.store');
+
+        Route::get('/employees/{employee}/edit', [EmployeeController::class, 'edit'])
+            ->middleware('permission:employees.edit')
+            ->name('employees.edit');
+
+        Route::put('/employees/{employee}', [EmployeeController::class, 'update'])
+            ->middleware('permission:employees.edit')
+            ->name('employees.update');
+
+        Route::delete('/employees/{employee}', [EmployeeController::class, 'destroy'])
+            ->middleware('permission:employees.delete')
+            ->name('employees.destroy');
     });
 
 

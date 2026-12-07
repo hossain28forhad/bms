@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,7 +37,9 @@
             --input: #262626;
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -63,7 +66,9 @@
             padding: 8px 12px 28px;
         }
 
-        .bms-brand span { color: #ef4444; }
+        .bms-brand span {
+            color: #ef4444;
+        }
 
         .bms-nav a {
             display: block;
@@ -81,7 +86,9 @@
             color: white;
         }
 
-        .bms-main { margin-left: 250px; }
+        .bms-main {
+            margin-left: 250px;
+        }
 
         .bms-header {
             background: var(--surface);
@@ -93,7 +100,9 @@
             gap: 12px;
         }
 
-        .bms-content { padding: 28px; }
+        .bms-content {
+            padding: 28px;
+        }
 
         .bms-card {
             background: var(--surface);
@@ -102,7 +111,9 @@
             padding: 20px;
         }
 
-        .bms-muted { color: var(--muted); }
+        .bms-muted {
+            color: var(--muted);
+        }
 
         .bms-input {
             width: 100%;
@@ -114,7 +125,9 @@
             outline: none;
         }
 
-        .bms-input:focus { border-color: var(--accent); }
+        .bms-input:focus {
+            border-color: var(--accent);
+        }
 
         .bms-button {
             display: inline-flex;
@@ -130,7 +143,9 @@
             text-decoration: none;
         }
 
-        .bms-button:hover { opacity: .9; }
+        .bms-button:hover {
+            opacity: .9;
+        }
 
         .bms-button-secondary {
             background: var(--surface);
@@ -156,9 +171,13 @@
             font-weight: 700;
         }
 
-        .bms-table tr:last-child td { border-bottom: 0; }
+        .bms-table tr:last-child td {
+            border-bottom: 0;
+        }
 
-        .bms-mobile-menu { display: none; }
+        .bms-mobile-menu {
+            display: none;
+        }
 
         @media(max-width: 768px) {
             .bms-sidebar {
@@ -166,17 +185,29 @@
                 transition: transform .2s;
             }
 
-            .bms-sidebar.open { transform: translateX(0); }
+            .bms-sidebar.open {
+                transform: translateX(0);
+            }
 
-            .bms-main { margin-left: 0; }
+            .bms-main {
+                margin-left: 0;
+            }
 
-            .bms-content { padding: 16px; }
+            .bms-content {
+                padding: 16px;
+            }
 
-            .bms-header { padding: 14px 16px; }
+            .bms-header {
+                padding: 14px 16px;
+            }
 
-            .bms-mobile-menu { display: inline-flex; }
+            .bms-mobile-menu {
+                display: inline-flex;
+            }
 
-            .bms-table-wrap { overflow-x: auto; }
+            .bms-table-wrap {
+                overflow-x: auto;
+            }
         }
     </style>
 </head>
@@ -187,16 +218,24 @@
 
         <nav class="bms-nav">
             @if(auth()->user()->hasRole('Admin'))
-                <a href="{{ route('admin.dashboard') }}">Dashboard</a>
+            <a href="{{ route('admin.dashboard') }}">Dashboard</a>
 
-                @can('users.view')
-                    <a href="{{ route('admin.users.index') }}"
-                       class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
-                        User Management
-                    </a>
-                @endcan
+            @can('users.view')
+            <a href="{{ route('admin.users.index') }}"
+                class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+                User Management
+            </a>
+            @endcan
+
+            @can('employees.view')
+            <a href="{{ route('admin.employees.index') }}"
+                class="{{ request()->routeIs('admin.employees.*') ? 'active' : '' }}">
+                Employee Management
+            </a>
+            @endcan
+
             @elseif(auth()->user()->hasRole('Manager'))
-                <a href="{{ route('manager.dashboard') }}">Dashboard</a>
+            <a href="{{ route('manager.dashboard') }}">Dashboard</a>
             @endif
         </nav>
 
@@ -236,19 +275,19 @@
 
         <main class="bms-content">
             @if(session('success'))
-                <div class="bms-card" style="border-left:4px solid #16a34a;margin-bottom:20px">
-                    {{ session('success') }}
-                </div>
+            <div class="bms-card" style="border-left:4px solid #16a34a;margin-bottom:20px">
+                {{ session('success') }}
+            </div>
             @endif
 
             @if($errors->any())
-                <div class="bms-card" style="border-left:4px solid #dc2626;margin-bottom:20px">
-                    <ul style="margin:0;padding-left:20px">
-                        @foreach($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
+            <div class="bms-card" style="border-left:4px solid #dc2626;margin-bottom:20px">
+                <ul style="margin:0;padding-left:20px">
+                    @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
             @endif
 
             @yield('content')
@@ -257,4 +296,5 @@
 
     @stack('scripts')
 </body>
+
 </html>
