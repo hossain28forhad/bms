@@ -18,6 +18,15 @@ class RoleSeeder extends Seeder
             'users.create',
             'users.edit',
             'users.delete',
+
+            'employees.view',
+            'employees.create',
+            'employees.edit',
+            'employees.delete',
+
+            'departments.view',
+            'departments.manage',
+            
             'attendance.view',
             'attendance.create',
             'sales.view',
