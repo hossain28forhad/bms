@@ -6,6 +6,11 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\AttendanceController;
+use App\Http\Controllers\Admin\AttendanceImportExportController;
+use App\Models\Attendance;
+use Barryvdh\DomPDF\Facade\Pdf;
+
+
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])
@@ -88,7 +93,7 @@ Route::middleware('auth')->group(function () {
             ->middleware('permission:employees.delete')
             ->name('employees.destroy');
     });
-    
+
     // Attendance Management
     Route::middleware('permission:attendance.view|attendance.create')
         ->prefix('admin/attendances')
@@ -102,6 +107,20 @@ Route::middleware('auth')->group(function () {
             Route::get('/data', [AttendanceController::class, 'data'])
                 ->middleware('permission:attendance.view')
                 ->name('data');
+            Route::get('/export/excel', [AttendanceImportExportController::class, 'exportExcel'])
+                ->middleware('permission:attendance.view')
+                ->name('export.excel');
+
+            Route::get('/export/csv', [AttendanceImportExportController::class, 'exportCsv'])
+                ->middleware('permission:attendance.view')
+                ->name('export.csv');
+
+            Route::post('/import', [AttendanceImportExportController::class, 'import'])
+                ->middleware('permission:attendance.create')
+                ->name('import');
+            Route::get('/export/pdf', [AttendanceImportExportController::class, 'exportPdf'])
+                ->middleware('permission:attendance.view')
+                ->name('export.pdf');
 
             Route::post('/', [AttendanceController::class, 'store'])
                 ->middleware('permission:attendance.create')

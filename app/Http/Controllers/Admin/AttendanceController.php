@@ -129,6 +129,13 @@ class AttendanceController extends Controller
                 'status' => $attendance->status,
                 'check_in' => $attendance->check_in,
                 'check_out' => $attendance->check_out,
+                'check_in_display' => $attendance->check_in
+                    ? \Carbon\Carbon::parse($attendance->check_in)->format('h:i A')
+                    : '-',
+
+                'check_out_display' => $attendance->check_out
+                    ? \Carbon\Carbon::parse($attendance->check_out)->format('h:i A')
+                    : '-',
                 'remarks' => $attendance->remarks,
                 'marked_by' => $attendance->markedBy?->name,
                 'update_url' => route(
