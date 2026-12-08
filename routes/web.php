@@ -5,7 +5,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\EmployeeController;
-
+use App\Http\Controllers\Admin\AttendanceController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])
@@ -88,6 +88,29 @@ Route::middleware('auth')->group(function () {
             ->middleware('permission:employees.delete')
             ->name('employees.destroy');
     });
+    
+    // Attendance Management
+    Route::middleware('permission:attendance.view|attendance.create')
+        ->prefix('admin/attendances')
+        ->name('admin.attendances.')
+        ->group(function () {
+
+            Route::get('/', [AttendanceController::class, 'index'])
+                ->middleware('permission:attendance.view')
+                ->name('index');
+
+            Route::get('/data', [AttendanceController::class, 'data'])
+                ->middleware('permission:attendance.view')
+                ->name('data');
+
+            Route::post('/', [AttendanceController::class, 'store'])
+                ->middleware('permission:attendance.create')
+                ->name('store');
+
+            Route::put('/{attendance}', [AttendanceController::class, 'update'])
+                ->middleware('permission:attendance.create')
+                ->name('update');
+        });
 
 
     Route::middleware('role:Manager')->group(function () {

@@ -237,6 +237,13 @@
             @elseif(auth()->user()->hasRole('Manager'))
             <a href="{{ route('manager.dashboard') }}">Dashboard</a>
             @endif
+
+            @can('attendance.view')
+            <a href="{{ route('admin.attendances.index') }}"
+                class="{{ request()->routeIs('admin.attendances.*') ? 'active' : '' }}">
+                <span>Attendance Management</span>
+            </a>
+            @endcan
         </nav>
 
         <div style="position:absolute;bottom:24px;left:16px;right:16px">
